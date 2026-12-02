@@ -1,6 +1,7 @@
 # Beyond Point Accuracy: Completing the Physical Evaluation Boundary for Time-Series Foundation Models in Battery Energy Storage Arbitrage
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24754305.svg)](https://doi.org/10.5281/zenodo.24754305)
 
 Cross-continental, zero-leakage benchmark auditing pretrained time-series foundation models (`Chronos-Bolt`), classical econometric baselines (`LEAR-Ridge`), and gradient-boosted quantile models (`LightGBM`) in merchant battery energy storage systems (BESS) under exact **ASTM E1049-85 rainflow cycle fatigue ($\text{DoD}^2$)** and **exponential SOC calendar degradation**.
 
@@ -65,7 +66,7 @@ tsfm-bess-benchmark/
 ## Citation & Manuscript Status
 
 - **Manuscript (Under Peer Review):** *Beyond Point Accuracy: Completing the Physical Evaluation Boundary for Time-Series Foundation Models in Battery Energy Storage Arbitrage* — **Zherui Ma** (College of Chemistry and Chemical Engineering, Shaoxing University).
-- **Permanent Archive (Zenodo DOI):** To be linked immediately after tagging the `v1.0.0` public release.
+- **Permanent Archive (Zenodo DOI):** [`10.5281/zenodo.24754305`](https://doi.org/10.5281/zenodo.24754305) (archived from release `v1.0.0`).
 
 ---
 
