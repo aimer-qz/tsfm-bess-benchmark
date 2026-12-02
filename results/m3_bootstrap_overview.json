@@ -1,0 +1,59 @@
+{
+  "shards_done": 500,
+  "shards_total": 500,
+  "completion_pct": 100.0,
+  "total_scenarios_simulated": 100000,
+  "combo_groups_covered": 40,
+  "combo_groups_total": 40,
+  "workers": {
+    "aliyun_1": 500
+  },
+  "engines": {
+    "cpp17_shared": 500
+  },
+  "latest_finished_utc": "2026-12-02T14:08:08.669036+00:00",
+  "overall_win_rate_pidd_vs_linear_pct": 97.58,
+  "overall_win_rate_pidd_vs_naive_pct": 100.0,
+  "by_market": [
+    {
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "scenarios": 26000,
+      "avg_win_rate_vs_linear_pct": 94.72,
+      "avg_win_rate_vs_naive_pct": 100.0,
+      "avg_gain_vs_linear": 12180.29,
+      "avg_pidd_cvar5": -11916.47,
+      "avg_linear_cvar5": -30093.98
+    },
+    {
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "scenarios": 26000,
+      "avg_win_rate_vs_linear_pct": 95.59,
+      "avg_win_rate_vs_naive_pct": 100.0,
+      "avg_gain_vs_linear": 16774.87,
+      "avg_pidd_cvar5": -22383.93,
+      "avg_linear_cvar5": -44826.11
+    },
+    {
+      "market": "DE_LU",
+      "currency": "EUR",
+      "scenarios": 24000,
+      "avg_win_rate_vs_linear_pct": 100.0,
+      "avg_win_rate_vs_naive_pct": 100.0,
+      "avg_gain_vs_linear": 6780.05,
+      "avg_pidd_cvar5": -4418.0,
+      "avg_linear_cvar5": -11920.22
+    },
+    {
+      "market": "NL",
+      "currency": "EUR",
+      "scenarios": 24000,
+      "avg_win_rate_vs_linear_pct": 100.0,
+      "avg_win_rate_vs_naive_pct": 100.0,
+      "avg_gain_vs_linear": 6809.69,
+      "avg_pidd_cvar5": -4651.85,
+      "avg_linear_cvar5": -12156.22
+    }
+  ]
+}

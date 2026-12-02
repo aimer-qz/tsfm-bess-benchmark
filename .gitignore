@@ -1,0 +1,35 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Raw downloaded market archives (reproducible via src/download_data.py)
+data/raw/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/main.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Distribution archives for Overleaf / submission
+dist/
+
+# Manuscript, internal notes, and intermediate Chinese plots (kept local during peer review)
+paper/
+docs/
+figures/

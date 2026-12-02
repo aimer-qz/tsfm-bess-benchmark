@@ -1,0 +1,121 @@
+{
+  "shards_done": 214,
+  "shards_total": 400,
+  "completion_pct": 53.5,
+  "records_count": 1020,
+  "workers": {
+    "tencent_exp1216": 214
+  },
+  "engines": {
+    "cpp17_shared": 214
+  },
+  "latest_finished_utc": "2026-12-02T13:59:58.214181+00:00",
+  "global_pidd_win_rate_vs_linear_pct": 95.78,
+  "global_pidd_win_rate_vs_naive_pct": 100.0,
+  "by_year_and_market": [
+    {
+      "year": "2024",
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "n_configs": 40,
+      "win_rate_vs_linear_pct": 90.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 13025.09,
+      "mean_pidd_net": 80045.52,
+      "mean_linear_net": 67020.43,
+      "mean_pidd_neg_mwh": 320.62,
+      "mean_pidd_breakeven_10k": 8963.89
+    },
+    {
+      "year": "2024",
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "n_configs": 40,
+      "win_rate_vs_linear_pct": 100.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 20177.93,
+      "mean_pidd_net": 30590.6,
+      "mean_linear_net": 10412.67,
+      "mean_pidd_neg_mwh": 255.05,
+      "mean_pidd_breakeven_10k": 9003.22
+    },
+    {
+      "year": "2024",
+      "market": "DE_LU",
+      "currency": "EUR",
+      "n_configs": 42,
+      "win_rate_vs_linear_pct": 100.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 7624.03,
+      "mean_pidd_net": -3618.48,
+      "mean_linear_net": -11242.51,
+      "mean_pidd_neg_mwh": 78.0,
+      "mean_pidd_breakeven_10k": 14621.85
+    },
+    {
+      "year": "2024",
+      "market": "NL",
+      "currency": "EUR",
+      "n_configs": 42,
+      "win_rate_vs_linear_pct": 100.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 7607.98,
+      "mean_pidd_net": -3975.58,
+      "mean_linear_net": -11583.56,
+      "mean_pidd_neg_mwh": 89.81,
+      "mean_pidd_breakeven_10k": 15060.51
+    },
+    {
+      "year": "2025",
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "n_configs": 220,
+      "win_rate_vs_linear_pct": 85.91,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 12529.09,
+      "mean_pidd_net": 42888.0,
+      "mean_linear_net": 30358.91,
+      "mean_pidd_neg_mwh": 307.52,
+      "mean_pidd_breakeven_10k": 6793.36
+    },
+    {
+      "year": "2025",
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "n_configs": 220,
+      "win_rate_vs_linear_pct": 96.36,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 15676.23,
+      "mean_pidd_net": 22945.43,
+      "mean_linear_net": 7269.19,
+      "mean_pidd_neg_mwh": 226.26,
+      "mean_pidd_breakeven_10k": 10701.25
+    },
+    {
+      "year": "2025",
+      "market": "DE_LU",
+      "currency": "EUR",
+      "n_configs": 216,
+      "win_rate_vs_linear_pct": 100.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 5275.48,
+      "mean_pidd_net": 6047.65,
+      "mean_linear_net": 772.17,
+      "mean_pidd_neg_mwh": 125.5,
+      "mean_pidd_breakeven_10k": 10287.67
+    },
+    {
+      "year": "2025",
+      "market": "NL",
+      "currency": "EUR",
+      "n_configs": 200,
+      "win_rate_vs_linear_pct": 100.0,
+      "win_rate_vs_naive_pct": 100.0,
+      "mean_gain_vs_linear": 5426.62,
+      "mean_pidd_net": 6085.45,
+      "mean_linear_net": 658.82,
+      "mean_pidd_neg_mwh": 134.14,
+      "mean_pidd_breakeven_10k": 10295.73
+    }
+  ]
+}

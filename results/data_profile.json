@@ -1,0 +1,214 @@
+{
+  "AEMO_SA1": {
+    "market": "AEMO_SA1",
+    "unit": "AUD/MWh",
+    "raw_5min_rows": 210528,
+    "total_hours": 17544,
+    "missing_hours_filled": 0,
+    "output_csv": "D:\\AntigravityWorkspace\\tsfm-bess-benchmark\\data\\processed\\aemo_sa1_hourly_2024_2025.csv",
+    "yearly_stats": {
+      "2024": {
+        "hours": 8784,
+        "unit": "AUD/MWh",
+        "neg_hours": 2278,
+        "neg_pct": 25.93,
+        "spike_gt300_hours": 209,
+        "min": -759.51,
+        "p10": -45.17,
+        "p50": 72.74,
+        "mean": 100.11,
+        "p90": 212.19,
+        "max": 13495.43
+      },
+      "2025": {
+        "hours": 8760,
+        "unit": "AUD/MWh",
+        "neg_hours": 2619,
+        "neg_pct": 29.9,
+        "spike_gt300_hours": 133,
+        "min": -332.88,
+        "p10": -26.75,
+        "p50": 64.38,
+        "mean": 86.73,
+        "p90": 178.1,
+        "max": 13185.54
+      }
+    }
+  },
+  "AEMO_VIC1": {
+    "market": "AEMO_VIC1",
+    "unit": "AUD/MWh",
+    "raw_5min_rows": 210528,
+    "total_hours": 17544,
+    "missing_hours_filled": 0,
+    "output_csv": "D:\\AntigravityWorkspace\\tsfm-bess-benchmark\\data\\processed\\aemo_vic1_hourly_2024_2025.csv",
+    "yearly_stats": {
+      "2024": {
+        "hours": 8784,
+        "unit": "AUD/MWh",
+        "neg_hours": 1996,
+        "neg_pct": 22.72,
+        "spike_gt300_hours": 114,
+        "min": -383.18,
+        "p10": -39.96,
+        "p50": 65.77,
+        "mean": 82.13,
+        "p90": 201.36,
+        "max": 16600.0
+      },
+      "2025": {
+        "hours": 8760,
+        "unit": "AUD/MWh",
+        "neg_hours": 2077,
+        "neg_pct": 23.71,
+        "spike_gt300_hours": 83,
+        "min": -284.43,
+        "p10": -18.18,
+        "p50": 60.12,
+        "mean": 77.89,
+        "p90": 164.34,
+        "max": 13911.69
+      }
+    }
+  },
+  "DE_LU": {
+    "market": "DE_LU",
+    "unit": "EUR/MWh",
+    "windows": [
+      {
+        "window": "2024_H1",
+        "raw_points": 4439,
+        "valid_points": 4439,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2024_H2",
+        "raw_points": 4489,
+        "valid_points": 4489,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2025_H1",
+        "raw_points": 4415,
+        "valid_points": 4415,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2025_H2",
+        "raw_points": 11260,
+        "valid_points": 11260,
+        "step_minutes_observed": [
+          15,
+          60
+        ]
+      }
+    ],
+    "total_hours": 17544,
+    "missing_hours_filled": 0,
+    "output_csv": "D:\\AntigravityWorkspace\\tsfm-bess-benchmark\\data\\processed\\de_lu_hourly_2024_2025.csv",
+    "yearly_stats": {
+      "2024": {
+        "hours": 8784,
+        "unit": "EUR/MWh",
+        "neg_hours": 457,
+        "neg_pct": 5.2,
+        "spike_gt300_hours": 41,
+        "min": -135.45,
+        "p10": 10.11,
+        "p50": 79.59,
+        "mean": 78.51,
+        "p90": 125.25,
+        "max": 936.28
+      },
+      "2025": {
+        "hours": 8760,
+        "unit": "EUR/MWh",
+        "neg_hours": 576,
+        "neg_pct": 6.58,
+        "spike_gt300_hours": 40,
+        "min": -250.32,
+        "p10": 4.15,
+        "p50": 92.43,
+        "mean": 89.33,
+        "p90": 140.93,
+        "max": 583.4
+      }
+    }
+  },
+  "NL": {
+    "market": "NL",
+    "unit": "EUR/MWh",
+    "windows": [
+      {
+        "window": "2024_H1",
+        "raw_points": 4439,
+        "valid_points": 4439,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2024_H2",
+        "raw_points": 4489,
+        "valid_points": 4489,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2025_H1",
+        "raw_points": 4415,
+        "valid_points": 4415,
+        "step_minutes_observed": [
+          60
+        ]
+      },
+      {
+        "window": "2025_H2",
+        "raw_points": 11260,
+        "valid_points": 11260,
+        "step_minutes_observed": [
+          15,
+          60
+        ]
+      }
+    ],
+    "total_hours": 17544,
+    "missing_hours_filled": 0,
+    "output_csv": "D:\\AntigravityWorkspace\\tsfm-bess-benchmark\\data\\processed\\nl_hourly_2024_2025.csv",
+    "yearly_stats": {
+      "2024": {
+        "hours": 8784,
+        "unit": "EUR/MWh",
+        "neg_hours": 458,
+        "neg_pct": 5.21,
+        "spike_gt300_hours": 34,
+        "min": -200.0,
+        "p10": 9.71,
+        "p50": 80.0,
+        "mean": 77.29,
+        "p90": 122.9,
+        "max": 872.96
+      },
+      "2025": {
+        "hours": 8760,
+        "unit": "EUR/MWh",
+        "neg_hours": 584,
+        "neg_pct": 6.67,
+        "spike_gt300_hours": 20,
+        "min": -350.0,
+        "p10": 4.87,
+        "p50": 90.4,
+        "mean": 86.82,
+        "p90": 136.27,
+        "max": 523.47
+      }
+    }
+  }
+}
