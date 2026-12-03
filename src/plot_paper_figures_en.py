@@ -159,7 +159,7 @@ def plot_fig2(df_main: pd.DataFrame, df_abl: pd.DataFrame) -> None:
     gs = gridspec.GridSpec(2, 2, width_ratios=[1.22, 1.0], hspace=0.36, wspace=0.20)
 
     abl_stages = ["linear_deg", "pidd_m1", "pidd_m12", "pidd_full"]
-    stage_labels = ["Baseline\nLinear-Deg", "+M1\nConvex Cal.", "+M2\n4-Layer RF", "+M3\nQuantile Exp."]
+    stage_labels = ["Baseline\nLinear-Deg", "+M1\nConvex Cal.", "+M1+M2\n4-Layer Cyc.", "+M3\nQuantile Exp."]
     focal_model = "Chronos-Bolt-Mini"
 
     groups = [
@@ -300,27 +300,28 @@ def plot_fig3() -> None:
 
     ax = axes[0]
     p_real_w = real_p[s_h:e_h]
-    ymax_view = max(450.0, float(np.percentile(np.maximum(p_real_w, q90[s_h:e_h]), 98.5) * 1.25))
-    ymax_view = min(ymax_view, 900.0) if np.max(p_real_w) > 1000.0 else max(ymax_view, float(np.max(p_real_w) * 1.1))
+    peak_val = float(np.max(p_real_w))
+    ymax_view = max(600.0, peak_val * 1.65)
 
     ax.fill_between(t_win, q10[s_h:e_h], q90[s_h:e_h], color="#93c5fd", alpha=0.35, label=f"{m_key} [q10, q90] Band")
     ax.plot(t_win, p_real_w, color="#0f172a", linewidth=1.75, label="Realized Spot Price (AUD/MWh)")
     ax.plot(t_win, q50[s_h:e_h], color="#2563eb", linewidth=1.35, linestyle="--", label="Median Forecast q50")
-    ax.plot(t_win, p_exp[s_h:e_h], color="#dc2626", linewidth=1.6, linestyle="-.", label="9-Quantile Unbiased Mean p_exp")
+    ax.plot(t_win, p_exp[s_h:e_h], color="#dc2626", linewidth=1.6, linestyle="-.", label="9-Quantile Equal-Weighted Mean p_exp")
     ax.axhline(0.0, color="#64748b", linewidth=0.9, linestyle=":")
-    ax.set_ylim(min(-180.0, float(np.min(p_real_w) * 1.15)), ymax_view)
+    ax.set_yscale("symlog", linthresh=300.0, linscale=1.2)
+    ax.set_ylim(min(-180.0, float(np.min(p_real_w) * 1.25)), ymax_view)
 
     pk_idx = int(np.argmax(p_real_w))
-    if p_real_w[pk_idx] > ymax_view:
-        ax.annotate(
-            f"Extreme Spike: {p_real_w[pk_idx]:.0f} AUD/MWh",
-            xy=(t_win[pk_idx], ymax_view * 0.96),
-            xytext=(t_win[max(0, pk_idx - 22)], ymax_view * 0.78),
-            arrowprops=dict(arrowstyle="->", color="#0f172a", lw=1.5),
-            fontsize=9.2,
-            fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.25", facecolor="#fef3c7", edgecolor="#d97706"),
-        )
+    ax.scatter([t_win[pk_idx]], [peak_val], color="#dc2626", s=38, zorder=5)
+    ax.annotate(
+        f"Realized Peak: {peak_val:,.0f} AUD/MWh",
+        xy=(t_win[pk_idx], peak_val),
+        xytext=(t_win[max(0, pk_idx - 34)], peak_val * 1.15),
+        arrowprops=dict(arrowstyle="->", color="#0f172a", lw=1.4),
+        fontsize=9.2,
+        fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#fef3c7", edgecolor="#d97706"),
+    )
 
     s_str = pd.Timestamp(t_win[0]).strftime("%Y-%m-%d")
     e_str = pd.Timestamp(t_win[-1]).strftime("%Y-%m-%d")

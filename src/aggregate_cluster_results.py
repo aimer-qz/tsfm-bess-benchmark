@@ -89,6 +89,8 @@ def aggregate_sensitivity() -> dict[str, Any]:
         "global_pidd_win_rate_vs_linear_pct": round(100.0 * float((df["pidd_gain_vs_linear"] > 0).mean()), 2) if len(df) else 0.0,
         "global_pidd_win_rate_vs_naive_pct": round(100.0 * float((df["pidd_gain_vs_naive"] > 0).mean()), 2) if len(df) else 0.0,
         "by_year_and_market": [],
+        "by_cal_scale": [],
+        "by_rep_cost": [],
     }
 
     if len(df) > 0:
@@ -103,8 +105,35 @@ def aggregate_sensitivity() -> dict[str, Any]:
                 "mean_gain_vs_linear": round(float(sub["pidd_gain_vs_linear"].mean()), 2),
                 "mean_pidd_net": round(float(sub["pidd_full_net"].mean()), 2),
                 "mean_linear_net": round(float(sub["linear_deg_net"].mean()), 2),
+                "pidd_positive_rate_pct": round(100.0 * float((sub["pidd_full_net"] > 0).mean()), 2),
+                "linear_positive_rate_pct": round(100.0 * float((sub["linear_deg_net"] > 0).mean()), 2),
+                "pidd_net_p05": round(float(np.percentile(sub["pidd_full_net"], 5)), 2),
+                "pidd_net_p50": round(float(np.percentile(sub["pidd_full_net"], 50)), 2),
+                "pidd_net_p95": round(float(np.percentile(sub["pidd_full_net"], 95)), 2),
                 "mean_pidd_neg_mwh": round(float(sub["pidd_full_neg_mwh"].mean()), 2),
                 "mean_pidd_breakeven_10k": round(float(sub["pidd_full_breakeven_10k"].mean()), 2),
+            })
+
+        for (cs, cur), sub in df.groupby(["cal_scale", "currency"], sort=True):
+            overview["by_cal_scale"].append({
+                "cal_scale": float(cs),
+                "currency": str(cur),
+                "n_configs": int(len(sub)),
+                "win_rate_vs_linear_pct": round(100.0 * float((sub["pidd_gain_vs_linear"] > 0).mean()), 2),
+                "mean_pidd_net": round(float(sub["pidd_full_net"].mean()), 2),
+                "mean_linear_net": round(float(sub["linear_deg_net"].mean()), 2),
+                "pidd_positive_rate_pct": round(100.0 * float((sub["pidd_full_net"] > 0).mean()), 2),
+            })
+
+        for (rc, cur), sub in df.groupby(["rep_cost_per_kwh", "currency"], sort=True):
+            overview["by_rep_cost"].append({
+                "rep_cost_per_kwh": float(rc),
+                "currency": str(cur),
+                "n_configs": int(len(sub)),
+                "win_rate_vs_linear_pct": round(100.0 * float((sub["pidd_gain_vs_linear"] > 0).mean()), 2),
+                "mean_pidd_net": round(float(sub["pidd_full_net"].mean()), 2),
+                "mean_linear_net": round(float(sub["linear_deg_net"].mean()), 2),
+                "pidd_positive_rate_pct": round(100.0 * float((sub["pidd_full_net"] > 0).mean()), 2),
             })
 
     (RESULTS / "m3_sensitivity_overview.json").write_text(
@@ -174,6 +203,18 @@ def aggregate_bootstrap() -> dict[str, Any]:
     df_b = pd.DataFrame(summary_rows)
     df_b.to_csv(RESULTS / "m3_bootstrap_summary.csv", index=False)
 
+    total_scen_sum = float(df_b["total_scenarios"].sum()) if len(df_b) else 0.0
+    weighted_vs_lin = (
+        round(float((df_b["win_rate_pidd_vs_linear_pct"] * df_b["total_scenarios"]).sum() / total_scen_sum), 2)
+        if total_scen_sum > 0
+        else 0.0
+    )
+    weighted_vs_nai = (
+        round(float((df_b["win_rate_pidd_vs_naive_pct"] * df_b["total_scenarios"]).sum() / total_scen_sum), 2)
+        if total_scen_sum > 0
+        else 0.0
+    )
+
     overview = {
         "shards_done": len(files),
         "shards_total": 500,
@@ -186,6 +227,8 @@ def aggregate_bootstrap() -> dict[str, Any]:
         "latest_finished_utc": latest_utc,
         "overall_win_rate_pidd_vs_linear_pct": round(float(df_b["win_rate_pidd_vs_linear_pct"].mean()), 2) if len(df_b) else 0.0,
         "overall_win_rate_pidd_vs_naive_pct": round(float(df_b["win_rate_pidd_vs_naive_pct"].mean()), 2) if len(df_b) else 0.0,
+        "overall_win_rate_weighted_vs_linear_pct": weighted_vs_lin,
+        "overall_win_rate_weighted_vs_naive_pct": weighted_vs_nai,
         "by_market": [],
     }
     if len(df_b) > 0:

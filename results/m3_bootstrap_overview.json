@@ -14,6 +14,8 @@
   "latest_finished_utc": "2026-12-02T14:08:08.669036+00:00",
   "overall_win_rate_pidd_vs_linear_pct": 97.58,
   "overall_win_rate_pidd_vs_naive_pct": 100.0,
+  "overall_win_rate_weighted_vs_linear_pct": 97.48,
+  "overall_win_rate_weighted_vs_naive_pct": 100.0,
   "by_market": [
     {
       "market": "AEMO_SA1",

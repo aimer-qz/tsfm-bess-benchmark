@@ -1,0 +1,331 @@
+{
+  "elapsed_sec": 84.01,
+  "symmetric_chem_baselines": [
+    {
+      "ledger": "SemiEmp_mid",
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "c_lin_matched": 50.0,
+      "linear_matched_net": 16772.16,
+      "xu4_matched_net": 19635.58,
+      "pidd_matched_net": 20060.45,
+      "pidd_gain_vs_lin_m": 3288.29,
+      "pidd_gain_vs_xu4_m": 424.87
+    },
+    {
+      "ledger": "LFP_low_soc_sens",
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "c_lin_matched": 41.67,
+      "linear_matched_net": 30195.7,
+      "xu4_matched_net": 30916.97,
+      "pidd_matched_net": 27410.34,
+      "pidd_gain_vs_lin_m": -2785.36,
+      "pidd_gain_vs_xu4_m": -3506.63
+    },
+    {
+      "ledger": "SemiEmp_mid",
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "c_lin_matched": 50.0,
+      "linear_matched_net": 2917.4,
+      "xu4_matched_net": 9761.33,
+      "pidd_matched_net": 8675.55,
+      "pidd_gain_vs_lin_m": 5758.15,
+      "pidd_gain_vs_xu4_m": -1085.78
+    },
+    {
+      "ledger": "LFP_low_soc_sens",
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "c_lin_matched": 41.67,
+      "linear_matched_net": 18494.72,
+      "xu4_matched_net": 16340.14,
+      "pidd_matched_net": 17269.17,
+      "pidd_gain_vs_lin_m": -1225.55,
+      "pidd_gain_vs_xu4_m": 929.03
+    },
+    {
+      "ledger": "SemiEmp_mid",
+      "market": "DE_LU",
+      "currency": "EUR",
+      "c_lin_matched": 28.75,
+      "linear_matched_net": 2877.26,
+      "xu4_matched_net": 5416.88,
+      "pidd_matched_net": 5589.47,
+      "pidd_gain_vs_lin_m": 2712.21,
+      "pidd_gain_vs_xu4_m": 172.59
+    },
+    {
+      "ledger": "LFP_low_soc_sens",
+      "market": "DE_LU",
+      "currency": "EUR",
+      "c_lin_matched": 23.96,
+      "linear_matched_net": 9515.65,
+      "xu4_matched_net": 10785.86,
+      "pidd_matched_net": 10848.36,
+      "pidd_gain_vs_lin_m": 1332.71,
+      "pidd_gain_vs_xu4_m": 62.5
+    },
+    {
+      "ledger": "SemiEmp_mid",
+      "market": "NL",
+      "currency": "EUR",
+      "c_lin_matched": 28.75,
+      "linear_matched_net": 2481.84,
+      "xu4_matched_net": 5012.03,
+      "pidd_matched_net": 5267.97,
+      "pidd_gain_vs_lin_m": 2786.13,
+      "pidd_gain_vs_xu4_m": 255.94
+    },
+    {
+      "ledger": "LFP_low_soc_sens",
+      "market": "NL",
+      "currency": "EUR",
+      "c_lin_matched": 23.96,
+      "linear_matched_net": 9290.35,
+      "xu4_matched_net": 10475.82,
+      "pidd_matched_net": 10334.3,
+      "pidd_gain_vs_lin_m": 1043.95,
+      "pidd_gain_vs_xu4_m": -141.52
+    }
+  ],
+  "linear_plus_vterm": [
+    {
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "model": "Chronos-Bolt-Mini",
+      "linear_vterm_net": -6342.48,
+      "linear_vterm_gross": 85067.53,
+      "linear_vterm_cyc": 45186.72,
+      "linear_vterm_cal": 46223.3
+    },
+    {
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "model": "LightGBM-Quantile",
+      "linear_vterm_net": -7992.76,
+      "linear_vterm_gross": 82628.32,
+      "linear_vterm_cyc": 45262.38,
+      "linear_vterm_cal": 45358.7
+    },
+    {
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "model": "Chronos-Bolt-Mini",
+      "linear_vterm_net": -12312.98,
+      "linear_vterm_gross": 68408.02,
+      "linear_vterm_cyc": 35693.11,
+      "linear_vterm_cal": 45027.9
+    },
+    {
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "model": "LightGBM-Quantile",
+      "linear_vterm_net": -25210.86,
+      "linear_vterm_gross": 46710.27,
+      "linear_vterm_cyc": 29660.02,
+      "linear_vterm_cal": 42261.11
+    },
+    {
+      "market": "DE_LU",
+      "currency": "EUR",
+      "model": "Chronos-Bolt-Mini",
+      "linear_vterm_net": -7289.32,
+      "linear_vterm_gross": 46908.08,
+      "linear_vterm_cyc": 26817.4,
+      "linear_vterm_cal": 27380.0
+    },
+    {
+      "market": "DE_LU",
+      "currency": "EUR",
+      "model": "LightGBM-Quantile",
+      "linear_vterm_net": -6087.83,
+      "linear_vterm_gross": 42530.25,
+      "linear_vterm_cyc": 22986.25,
+      "linear_vterm_cal": 25631.83
+    },
+    {
+      "market": "NL",
+      "currency": "EUR",
+      "model": "Chronos-Bolt-Mini",
+      "linear_vterm_net": -7581.19,
+      "linear_vterm_gross": 47014.39,
+      "linear_vterm_cyc": 27087.09,
+      "linear_vterm_cal": 27508.49
+    },
+    {
+      "market": "NL",
+      "currency": "EUR",
+      "model": "LightGBM-Quantile",
+      "linear_vterm_net": -7590.66,
+      "linear_vterm_gross": 42659.74,
+      "linear_vterm_cyc": 24083.77,
+      "linear_vterm_cal": 26166.62
+    }
+  ],
+  "pidd_vs_xu4_paired_ci": [
+    {
+      "market": "AEMO_SA1",
+      "currency": "AUD",
+      "comparison": "PIDD_v2_vs_Xu4Layer__Chronos-Bolt-Mini",
+      "observed_annual_diff": -688.2,
+      "boot_mean": -636.21,
+      "ci95_low": -9867.86,
+      "ci95_high": 5586.54,
+      "p_value_two_sided": 0.978
+    },
+    {
+      "market": "AEMO_VIC1",
+      "currency": "AUD",
+      "comparison": "PIDD_v2_vs_Xu4Layer__Chronos-Bolt-Mini",
+      "observed_annual_diff": 1416.77,
+      "boot_mean": 1443.74,
+      "ci95_low": -3262.98,
+      "ci95_high": 4513.05,
+      "p_value_two_sided": 0.4368
+    },
+    {
+      "market": "DE_LU",
+      "currency": "EUR",
+      "comparison": "PIDD_v2_vs_Xu4Layer__Chronos-Bolt-Mini",
+      "observed_annual_diff": 1253.86,
+      "boot_mean": 1250.13,
+      "ci95_low": 358.05,
+      "ci95_high": 2075.94,
+      "p_value_two_sided": 0.0064
+    },
+    {
+      "market": "NL",
+      "currency": "EUR",
+      "comparison": "PIDD_v2_vs_Xu4Layer__Chronos-Bolt-Mini",
+      "observed_annual_diff": 1331.12,
+      "boot_mean": 1332.01,
+      "ci95_low": 489.45,
+      "ci95_high": 2153.78,
+      "p_value_two_sided": 0.0028
+    }
+  ],
+  "dm_mae_tests": [
+    {
+      "market": "AEMO_SA1",
+      "comparison": "Chronos-Bolt-Mini_vs_LEAR-Ridge",
+      "mae_a": 62.98,
+      "mae_b": 77.44,
+      "mean_diff": -14.4595,
+      "hac_se": 1.3479,
+      "dm_stat": -10.727,
+      "p_value": 0.0
+    },
+    {
+      "market": "AEMO_SA1",
+      "comparison": "LightGBM-Quantile_vs_LEAR-Ridge",
+      "mae_a": 62.63,
+      "mae_b": 77.44,
+      "mean_diff": -14.805,
+      "hac_se": 1.515,
+      "dm_stat": -9.772,
+      "p_value": 0.0
+    },
+    {
+      "market": "AEMO_SA1",
+      "comparison": "LightGBM-Quantile_vs_Chronos-Bolt-Mini",
+      "mae_a": 62.63,
+      "mae_b": 62.98,
+      "mean_diff": -0.3455,
+      "hac_se": 0.9078,
+      "dm_stat": -0.381,
+      "p_value": 0.703534
+    },
+    {
+      "market": "AEMO_VIC1",
+      "comparison": "Chronos-Bolt-Mini_vs_LEAR-Ridge",
+      "mae_a": 48.93,
+      "mae_b": 53.75,
+      "mean_diff": -4.8198,
+      "hac_se": 0.8378,
+      "dm_stat": -5.753,
+      "p_value": 0.0
+    },
+    {
+      "market": "AEMO_VIC1",
+      "comparison": "LightGBM-Quantile_vs_LEAR-Ridge",
+      "mae_a": 48.49,
+      "mae_b": 53.75,
+      "mean_diff": -5.2602,
+      "hac_se": 0.9401,
+      "dm_stat": -5.595,
+      "p_value": 0.0
+    },
+    {
+      "market": "AEMO_VIC1",
+      "comparison": "LightGBM-Quantile_vs_Chronos-Bolt-Mini",
+      "mae_a": 48.49,
+      "mae_b": 48.93,
+      "mean_diff": -0.4404,
+      "hac_se": 0.6103,
+      "dm_stat": -0.722,
+      "p_value": 0.470598
+    },
+    {
+      "market": "DE_LU",
+      "comparison": "Chronos-Bolt-Mini_vs_LEAR-Ridge",
+      "mae_a": 19.05,
+      "mae_b": 19.13,
+      "mean_diff": -0.0799,
+      "hac_se": 0.3767,
+      "dm_stat": -0.212,
+      "p_value": 0.831996
+    },
+    {
+      "market": "DE_LU",
+      "comparison": "LightGBM-Quantile_vs_LEAR-Ridge",
+      "mae_a": 18.94,
+      "mae_b": 19.13,
+      "mean_diff": -0.1847,
+      "hac_se": 0.319,
+      "dm_stat": -0.579,
+      "p_value": 0.562544
+    },
+    {
+      "market": "DE_LU",
+      "comparison": "LightGBM-Quantile_vs_Chronos-Bolt-Mini",
+      "mae_a": 18.94,
+      "mae_b": 19.05,
+      "mean_diff": -0.1048,
+      "hac_se": 0.4017,
+      "dm_stat": -0.261,
+      "p_value": 0.794205
+    },
+    {
+      "market": "NL",
+      "comparison": "Chronos-Bolt-Mini_vs_LEAR-Ridge",
+      "mae_a": 17.96,
+      "mae_b": 18.16,
+      "mean_diff": -0.1932,
+      "hac_se": 0.3397,
+      "dm_stat": -0.569,
+      "p_value": 0.569616
+    },
+    {
+      "market": "NL",
+      "comparison": "LightGBM-Quantile_vs_LEAR-Ridge",
+      "mae_a": 18.07,
+      "mae_b": 18.16,
+      "mean_diff": -0.0831,
+      "hac_se": 0.268,
+      "dm_stat": -0.31,
+      "p_value": 0.756553
+    },
+    {
+      "market": "NL",
+      "comparison": "LightGBM-Quantile_vs_Chronos-Bolt-Mini",
+      "mae_a": 18.07,
+      "mae_b": 17.96,
+      "mean_diff": 0.1101,
+      "hac_se": 0.3565,
+      "dm_stat": 0.309,
+      "p_value": 0.757549
+    }
+  ]
+}
