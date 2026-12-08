@@ -1,4 +1,4 @@
-"""步骤 1（Milestone 2 修订版）：精确 4 层雨流能量仓 + 8 段凸日历休眠 + 无偏分布期望物理调度引擎。
+"""步骤 1（Milestone 2 修订版）：精确 4 层雨流能量仓 + 8 段凸日历休眠 + 保守截尾分布期望（q10--q90）物理调度引擎。
 
 核心功能：
 1. 跨洲 4 市场标准商业独立储能参数（1 MW / 2 MWh, SOC ∈ [10%, 90%], ηc = ηd = 0.94）。
@@ -9,7 +9,7 @@
    - linear_deg : 固定线性吞吐折旧假设优化器
    - pidd_m1    : M1 8段精确凸日历老化 + 低SOC休眠 + 因果终端残值
    - pidd_m12   : M1 + M2 4层精确雨流能量仓(0.25/0.75/1.25/1.75 * c_lin) + 历史极值软限幅
-   - pidd_full  : M1 + M2 + M3 无偏概率分布期望定价 p_exp（本文最终方法 PIDD v2）
+   - pidd_full  : M1 + M2 + M3 保守截尾分布期望定价 p_exp（q10--q90 等权截尾均值）（本文最终方法 PIDD v2）
 5. 升级版免预测自适应分位数 + 低 SOC 休眠在线策略（no_forecast_adaptive）。
 """
 
@@ -243,7 +243,7 @@ def compute_asymmetric_signals(
     hist_30d: np.ndarray | None,
     use_soft_clip: bool,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """M3（无偏分布期望）：pidd_full 下对分布选手采用 9 分位无偏期望 p_exp 作为统一决策信号。"""
+    """M3（保守截尾期望）：pidd_full 下对分布选手采用 9 分位（q10--q90）等权截尾均值 p_exp 作为统一决策信号。"""
     if use_m3 and dist_info is not None and ("p_exp" in dist_info):
         sig = dist_info["p_exp"].astype(float).copy()
     else:
@@ -283,7 +283,7 @@ def solve_day_milp_stacked(
     - linear_deg : K=1, 固定 c_lin, 无日历
     - pidd_m1    : K=1, 固定 c_lin + M1(8段凸日历 & 因果终端残值)
     - pidd_m12   : K=4 雨流能量仓 [0.25, 0.75, 1.25, 1.75]*c_lin + M1(8段凸日历 & 分层残值)
-    - pidd_full  : 同 pidd_m12 求解结构（外部融合 M3 无偏期望 p_exp 与历史软限幅）
+    - pidd_full  : 同 pidd_m12 求解结构（外部融合 M3 截尾均值信号 p_exp 与历史软限幅）
     """
     p_c = np.asarray(price_chg, dtype=float)
     p_d = np.asarray(price_dis, dtype=float)
